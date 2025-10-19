@@ -1,3 +1,11 @@
+//员工详情框
+
+//导入React和useState
+//employee 员工对象
+//onClose 关闭详情框
+//onSave 保存员工
+//open 是否打开详情框
+
 import React, { useEffect, useState } from 'react';
 
 export default function EmployeeDetailModal({ open, employee, onClose, onSave }) {
@@ -53,7 +61,7 @@ export default function EmployeeDetailModal({ open, employee, onClose, onSave })
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
-          <h2>员工详情</h2>
+          <h2>{employee ? '员工详情' : '新增员工'}</h2>
           <button className="icon-btn" onClick={onClose}>✕</button>
         </div>
 
@@ -91,7 +99,7 @@ export default function EmployeeDetailModal({ open, employee, onClose, onSave })
 
           <div className="modal-footer">
             <button type="button" className="btn ghost" onClick={onClose}>取消</button>
-            <button type="submit" className="btn primary">保存</button>
+            <button type="submit" className="btn primary">{employee ? '保存' : '新增'}</button>
           </div>
         </form>
       </div>

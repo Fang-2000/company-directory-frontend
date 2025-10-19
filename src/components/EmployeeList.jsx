@@ -1,6 +1,7 @@
+//员工列表与交互
 import React from 'react';
 
-export default function EmployeeList({ employees, onOpenDetail }) {
+export default function EmployeeList({ employees, onOpenDetail, onDelete }) {
   if (!employees.length) {
     return <div className="empty">没有匹配的员工</div>;
   }
@@ -15,7 +16,7 @@ export default function EmployeeList({ employees, onOpenDetail }) {
             <th>部门</th>
             <th>电话</th>
             <th>邮箱</th>
-            <th style={{ width: 100 }}>操作</th>
+            <th style={{ width: 150 }}>操作</th>
           </tr>
         </thead>
         <tbody>
@@ -29,6 +30,9 @@ export default function EmployeeList({ employees, onOpenDetail }) {
               <td>
                 <button className="btn" onClick={() => onOpenDetail(emp)}>
                   详情
+                </button>
+                <button className="btn danger" onClick={() => onDelete(emp.id)} style={{ marginLeft: 8 }}>
+                  删除
                 </button>
               </td>
             </tr>
